@@ -14,7 +14,7 @@ DISTROOVERRIDES:nxp-imx9 = "fsl fslc"
 ------------------
 
 iMX93 OVERRIDES:
-    MACHINEOVERRIDES:prepend:nxp-imx9 = "imx-generic-bsp:imx-nxp-bsp:imxdrm:imxpxp:mx9-generic-bsp:mx9-nxp-bsp:mx93-generic-bsp:mx93-nxp-bsp:use-nxp-bsp:"
+MACHINEOVERRIDES:prepend:nxp-imx9 = "imx-generic-bsp:imx-nxp-bsp:imxdrm:imxpxp:mx9-generic-bsp:mx9-nxp-bsp:mx93-generic-bsp:mx93-nxp-bsp:use-nxp-bsp:"
 
 2.1 GPU
 -------
@@ -25,7 +25,7 @@ hardware graphic feature. Detail steps as below:
 <1> echo the following content to local.conf:
 
 # If iMX93 board
-	IMAGE_INSTALL:append = "  weston weston-init imx-pxp-g2d imx-g2d-samples weston-xwayland mesa-demos gstreamer1.0 gstreamer1.0-plugins-good gstreamer1.0-plugins-bad imx-gst1.0-plugin vulkan-headers vulkan-loader gstreamer1.0-plugins-base-videotestsrc"
+IMAGE_INSTALL:append = "  weston weston-init imx-pxp-g2d imx-g2d-samples weston-xwayland mesa-demos gstreamer1.0 gstreamer1.0-plugins-good gstreamer1.0-plugins-bad imx-gst1.0-plugin vulkan-headers vulkan-loader gstreamer1.0-plugins-base-videotestsrc"
 
 #The following are common configurations
 
@@ -55,7 +55,8 @@ CUSTOMER_RECIPES:fsl-bsp-release += 'linux-imx-headers'
 CUSTOMER_RECIPES:fsl-bsp-release += 'libdrm'
 CUSTOMER_RECIPES:fsl-bsp-release += 'imx-gst1.0-plugin'
 CUSTOMER_RECIPES:fsl-bsp-release += 'imx-parser'
-CUSTOMER_RECIPES:fsl-bsp-release += 'imx-codec'
+CUSTOMER_RECIPES:freescale-layer += 'imx-codec'
+CUSTOMER_RECIPES:fsl-bsp-release += 'imx-mp4-parser'
 CUSTOMER_RECIPES:freescale-layer += 'imx-lib'
 CUSTOMER_RECIPES:openembedded-layer += 'opencl-icd-loader'
 CUSTOMER_RECIPES:openembedded-layer += 'opencl-headers'
